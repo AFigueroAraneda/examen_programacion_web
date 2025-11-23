@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú principal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="main-menu">
+        <h1>Aplicación Flask</h1>
+        <section class="card-grid">
+            <a class="card button-card purple" href="{{ url_for('exercise_one') }}">Ejercicio 1</a>
+            <a class="card button-card green" href="{{ url_for('exercise_two') }}">Ejercicio 2</a>
+        </section>
+    </main>
+</body>
+</html>

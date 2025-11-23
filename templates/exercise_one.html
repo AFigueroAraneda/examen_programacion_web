@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 1 - Cálculo de compras</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="page">
+        <section class="card form-card">
+            <h1>Cálculo de compras</h1>
+            <form action="{{ url_for('exercise_one') }}" method="post" class="form">
+                <label for="name">Ingresa tu nombre</label>
+                <input id="name" name="name" type="text" required>
+
+                <label for="age">Ingresa tu edad</label>
+                <input id="age" name="age" type="number" min="0" required>
+
+                <label for="paint_cans">Ingresa la cantidad de tarros de pintura a comprar</label>
+                <input id="paint_cans" name="paint_cans" type="number" min="0" required>
+
+                <button type="submit" class="primary-button">Calcular</button>
+            </form>
+
+            {% if result %}
+                <div class="result">
+                    <p><strong>Nombre del cliente:</strong> {{ result.user_name }}</p>
+                    <p><strong>Total sin descuento:</strong> ${{ "{:,}".format(result.total_without_discount).replace(',', '.') }}</p>
+                    <p><strong>El descuento es:</strong> ${{ "{:,}".format(result.discount_amount).replace(',', '.') }}</p>
+                    <p><strong>El total a pagar es de:</strong> ${{ "{:,}".format(result.total_with_discount).replace(',', '.') }}</p>
+                </div>
+            {% endif %}
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 2 - Inicio de sesión</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="page">
+        <section class="card form-card">
+            <h1>Inicio de sesión</h1>
+            <form action="{{ url_for('exercise_two') }}" method="post" class="form">
+                <label for="name">Ingresa tu nombre</label>
+                <input id="name" name="name" type="text" required>
+
+                <label for="password">Ingresa tu contraseña</label>
+                <input id="password" name="password" type="password" required>
+
+                <button type="submit" class="primary-button">Verificar</button>
+            </form>
+
+            {% if message %}
+                <p class="result">{{ message }}</p>
+            {% endif %}
+        </section>
+    </main>
+</body>
+</html>
